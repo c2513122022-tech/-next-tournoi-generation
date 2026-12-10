@@ -1,0 +1,10 @@
+.git
+**/.DS_Store
+src/.env
+src/.env.*
+!src/.env.example
+src/vendor
+src/node_modules
+src/public/hot
+src/storage/logs/*
+**/*.zip
