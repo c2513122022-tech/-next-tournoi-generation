@@ -1,0 +1,2 @@
+:root { --color-navy:#0B1120; --color-yellow:#E5FF00; --color-cream:#CFE5F5; --color-white:#FFFFFF; --font-heading:'Barlow Condensed',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'IBM Plex Mono',monospace; --radius:0px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; } }

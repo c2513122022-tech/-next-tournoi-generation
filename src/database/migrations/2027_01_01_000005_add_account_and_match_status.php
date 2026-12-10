@@ -1,0 +1,20 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('users', fn (Blueprint $t) => $t->boolean('suspended')->default(false));
+        Schema::table('games', fn (Blueprint $t) => $t->string('forfeit_side')->nullable());
+    }
+
+    public function down(): void
+    {
+        Schema::table('users', fn (Blueprint $t) => $t->dropColumn('suspended'));
+        Schema::table('games', fn (Blueprint $t) => $t->dropColumn('forfeit_side'));
+    }
+};

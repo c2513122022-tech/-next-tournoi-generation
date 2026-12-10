@@ -1,0 +1,15 @@
+import {Head,Link} from "@inertiajs/react";
+import TournamentMark from "@/Components/TournamentMark";
+
+type Tournament={slug:string;name:string;location:string;starts_at:string};
+export default function Directory({tournaments,q}:{tournaments:Tournament[];q:string}) {
+    return <main className="sports clubhouse"><Head title="Tournois de club"/>
+    <header><Link href="/"><TournamentMark/></Link><nav><a href="#annuaire">Annuaire</a><Link href="/coach">Accès coach</Link><Link href="/dashboard">Espace organisateur</Link><Link href="/admin">Supervision plateforme ↗</Link></nav></header>
+    <section className="opener"><div><small>PLATEFORME MULTISPORT</small><h1>Organisez.<br/>Jouez.<br/>Vibrez<span>.</span></h1><p>De la première inscription à la dernière rencontre, pilotez vos compétitions sportives depuis un seul espace.</p><div className="actions"><Link className="primary" href="/register">Créer un tournoi ↗</Link><a href="#annuaire">Découvrir les tournois</a></div></div><aside className="matchsheet"><small>NEXT TOURNOI GENERATION</small><h2>Le sport.<br/>Sans détour.</h2><p>Organisateurs, coachs et spectateurs : trois espaces, une compétition.</p></aside></section>
+    <section className="programme"><small>LES FONCTIONNALITÉS</small><h2>Tout pour votre tournoi</h2>{[['Inscriptions et effectifs','Centralisez les équipes et les joueurs.'],['Poules et calendrier','Générez les rencontres et répartissez les terrains.'],['Phases finales','Choisissez vos qualifiés et votre format.'],['Scores et classements','Suivez les résultats de la compétition.'],['Imprévus','Réorganisez les horaires et informez les coachs.'],['Finances','Suivez les règlements.'],['Partage','QR codes, exports PDF et écran géant.']].map(([title,body])=><article key={title}><h3>{title}</h3><p>{body}</p></article>)}</section><section id="annuaire"><small>(01) ANN﻿UAIRE PUBLIC</small><h2>Trouver un tournoi</h2><form action="/#annuaire" className="search"><label>Nom du tournoi ou ville<input type="search" name="q" defaultValue={q}/></label><button>Rechercher</button></form>{!tournaments.length&&<p>{q?'Aucun tournoi pour cette recherche.':'Le premier tournoi publié apparaîtra ici.'}</p>}{tournaments.map(t=><article key={t.slug}><small>{t.starts_at.slice(0,10)}　/　{t.location}</small><h3><Link href={'/public/'+t.slug}>{t.name} ↗</Link></h3></article>)}</section>
+    <section className="programme"><small>(02) À LA TABLE DE MARQUE</small><h2>Qui fait quoi ?</h2>{[
+    ['Organisateur','Vous acceptez les inscriptions, suivez les règlements et répartissez les équipes en poules. Vous gardez la main sur les scores, les forfaits et la validation des nouveaux horaires.'],
+    ['Coach','Un code individuel donne accès à l’effectif de votre équipe. Les rappels de match et les changements de terrain arrivent dans sa boîte de notifications interne.'],
+    ['Public','Un QR ouvre le calendrier, les résultats et le classement. Les spectateurs suivent les buteurs et votent pour leur joueur. La salle peut afficher les rencontres en mode écran géant.']
+    ].map(([title,body])=><article key={title}><h3>{title}</h3><p>{body}</p></article>)}</section></main>;
+}

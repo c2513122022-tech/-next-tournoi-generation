@@ -1,0 +1,207 @@
+@import "./variables.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    background: #cfe5f5;
+    color: #0b1120;
+    font-family: Inter, sans-serif;
+}
+.sports header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0b1120;
+    color: #fff;
+    padding: 1.2rem 5vw;
+}
+.sports header strong,
+.sports small {
+    font-family: "IBM Plex Mono", monospace;
+    letter-spacing: 0.08em;
+}
+.sports section {
+    max-width: 90rem;
+    margin: auto;
+    padding: clamp(2rem, 6vw, 6rem) 5vw;
+}
+.sports h1,
+.sports h2 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.95;
+    margin: 0.2em 0 0.45em;
+}
+.sports h1 {
+    font-size: clamp(4rem, 12vw, 11rem);
+}
+.sports h2 {
+    font-size: clamp(2rem, 6vw, 4rem);
+}
+.sports label {
+    display: grid;
+    gap: 0.3rem;
+    font-weight: 600;
+}
+.sports input,
+.sports textarea {
+    background: white;
+    border: 1px solid #0b1120;
+    padding: 0.65rem;
+    min-width: 0;
+}
+.sports button {
+    padding: 0.7rem 1.2rem;
+    background: #e5ff00;
+    color: #0b1120;
+    border: 1px solid #0b1120;
+    font-weight: 700;
+}
+.sports .settings {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    align-items: end;
+}
+.sports .search {
+    display: flex;
+    align-items: end;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+.sports article {
+    border-top: 1px solid #0b1120;
+    padding: 1.5rem 0;
+}
+.sports article p {
+    margin-bottom: 1rem;
+}
+.sports header {
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.sports .auth-panel {
+    max-width: 48rem;
+}
+.sports .auth-panel h1 {
+    font-size: clamp(3rem, 9vw, 6rem);
+}
+.sports .auth-panel input,
+.sports .auth-panel button {
+    border-radius: 0;
+    box-shadow: none;
+}
+.sports button:hover,
+.sports a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+.sports input:focus-visible,
+.sports button:focus-visible,
+.sports a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .sports h1 {
+        animation: title-enter 0.35s ease-out both;
+    }
+    .sports article {
+        animation: item-enter 0.25s ease-out both;
+    }
+    .sports article:nth-of-type(2) {
+        animation-delay: 0.06s;
+    }
+    .sports article:nth-of-type(3) {
+        animation-delay: 0.12s;
+    }
+    @keyframes title-enter {
+        from {
+            clip-path: inset(0 0 100%);
+            transform: translateY(0.12em);
+        }
+        to {
+            clip-path: inset(0);
+            transform: none;
+        }
+    }
+    @keyframes item-enter {
+        from {
+            opacity: 0;
+            transform: translateY(4px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
+.sports.giant {min-height:100vh;background:#0b1120;color:#cfe5f5}
+.giant h1,.giant b {color:#e5ff00}
+.giant article {font-size:clamp(1.6rem,3vw,3rem);border-color:#cfe5f5}
+.giant article b {font-family:'IBM Plex Mono',monospace}
+.ticker {overflow:hidden;background:#e5ff00;color:#0b1120;padding:.6em;font-family:'Barlow Condensed',sans-serif;font-size:2rem}
+.ticker span {display:inline-block}
+@media (prefers-reduced-motion:no-preference) {.ticker span {white-space:nowrap;animation:team-scroll 28s linear infinite} @keyframes team-scroll {from{transform:translateX(100vw)}to{transform:translateX(-100%)}}}
+
+.clubhouse {background:#cfe5f5;color:#102b4e;min-height:100vh}
+.clubhouse header,.matchsheet {background:#102b4e;color:#fff}
+.clubhouse header nav,.actions,.logos {display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+.clubmark {display:inline-flex;gap:.65rem;align-items:center;font:800 1.65rem/.85 'Barlow Condensed',sans-serif;letter-spacing:-.02em}
+.clubmark .year {display:block;font:500 .68rem/1.5 'IBM Plex Mono',monospace;letter-spacing:.28em}
+.crest {position:relative;display:inline-block;width:2.5rem;height:2.8rem;color:#e5ff00}
+.fanion i {position:absolute;inset:0 10% 12% 9%;background:currentColor;clip-path:polygon(5% 0,100% 9%,24% 62%,12% 100%,0 100%)}
+.couloirs {border:4px double currentColor;border-radius:45% 45% 0 0;transform:skew(-12deg);width:2.1rem}
+.couloirs i {position:absolute;inset:4px;border:2px solid currentColor;border-bottom:0;border-radius:45% 45% 0 0}
+.dossard {background:currentColor;clip-path:polygon(15% 0,90% 0,100% 88%,48% 100%,0 88%);display:grid;place-items:center}
+.dossard b {color:#102b4e;font:800 1.8rem 'Barlow Condensed',sans-serif}
+.clubhouse .opener {display:grid;grid-template-columns:1.2fr .8fr;gap:7vw;align-items:center}
+.opener h1 {font-size:clamp(5rem,10vw,10rem);letter-spacing:-.025em;line-height:.83}
+.opener h1 span {color:#2358aa}
+.opener p,.trial section>p {max-width:57ch;line-height:1.55}
+.actions {margin:1.6rem 0}.primary {display:inline-block;padding:.85rem 1.3rem;background:#e5ff00;color:#102b4e;border:1px solid;font-weight:700}
+.matchsheet {padding:clamp(1.3rem,3vw,3rem);transform:rotate(1deg);border-bottom:8px solid #e5ff00}
+.matchsheet h2 {margin-top:.55em}.matchsheet footer {display:flex;justify-content:space-between;border-top:1px solid #94b5d3;padding-top:1em;font-family:'IBM Plex Mono',monospace}
+.matchsheet em {font:400 .85rem Inter,sans-serif}
+.pitch {height:7rem;border:2px solid #9dc5e1;position:relative;margin:1.5rem 0;color:#9dc5e1;overflow:hidden}
+.pitch:before,.pitch:after,.pitch i,.pitch b {content:'';position:absolute;top:50%;transform:translateY(-50%);border:2px solid}
+.pitch:before {left:-2px;width:13%;height:55%}.pitch:after{right:-2px;width:13%;height:55%}.pitch i {left:50%;height:100%;border-width:0 0 0 2px}.pitch b {left:50%;width:3.2rem;height:3.2rem;transform:translate(-50%,-50%);border-radius:50%}
+.clubhouse section+section {border-top:1px solid #496883}
+.clubhouse h3 {font:800 2.4rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.programme article {display:grid;grid-template-columns:1fr 2fr;gap:2rem}.programme article p {max-width:62ch}
+.trial label {display:flex;align-items:center;gap:.75rem;font-size:1.15rem}.trial article p {max-width:72ch;margin:.5rem 0 0 1.8rem}
+.logos {margin:1.5rem 0}.logos button {display:grid;gap:1.5rem;text-align:left;background:#102b4e;color:white;min-width:12rem}.logos button[aria-pressed=true]{border-bottom:5px solid #e5ff00}
+@media(max-width:700px){.clubhouse .opener,.programme article{grid-template-columns:1fr}.clubhouse header nav{gap:.85rem;font-size:.85rem}.matchsheet{transform:none}.opener p{max-width:38ch}}
+@media print{.trial header,.trial .actions,.trial #logos{display:none}.trial section{padding:1rem}.trial h1{font-size:3rem}.trial article{break-inside:avoid;padding:.4rem 0}}
+
+/* Organizer workspace: compact editorial dashboard, not a landing page. */
+.competition {background:#f4f2ea;min-height:100vh;color:#0b1120}
+.competition header {position:sticky;top:0;z-index:5;padding:1rem 4vw}
+.competition section {padding:2rem 4vw;max-width:85rem}
+.competition section+section {border-top:1px solid #b8b8b0}
+.competition h1 {font-size:clamp(2.8rem,6vw,5rem);margin:.35em 0 .65em}
+.competition h2 {font-size:2.4rem;margin:.25em 0 .5em}
+.competition h3 {font:700 1.65rem 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:1.5rem 0 .75rem}
+.competition .team-heading {display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0b1120;margin-bottom:1rem}
+.competition .team-heading span {font:500 .85rem 'IBM Plex Mono',monospace}
+.competition .team-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem}
+.competition .team-card {background:white;border:1px solid #0b1120;padding:1.1rem;display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}
+.competition .team-name {font:800 1.9rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.competition .team-card p {margin:0;font-size:.88rem}
+.competition .team-actions {display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;font-size:.85rem}
+.competition .team-actions button {background:white;color:#9b2424;border-color:#9b2424;padding:.35rem .65rem}
+.competition .team-actions a {text-decoration:underline}
+.competition .team-form {background:white;border:1px solid #0b1120;padding:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.competition input,.competition select {width:100%;border:1px solid #8a8e95;background:white;padding:.65rem;min-height:2.7rem}
+.competition article:not(.team-card) {background:white;padding:1rem;border:1px solid #c5c6c1;margin:.75rem 0}
+.competition article form {display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+.competition article form input {width:5rem}
+.competition article form select {width:auto;max-width:100%}
+.competition section>button {margin:0 .5rem .5rem 0}
+.competition code {overflow-wrap:anywhere;user-select:all}
+.competition-view{background:#f4f2ea;min-height:100vh;color:#0b1120}.competition-view section{padding:2rem max(5vw,1rem);max-width:90rem}.competition-view .competition-hero{background:#0b1120;color:white;max-width:none;padding-top:3rem;padding-bottom:3rem}.competition-view .competition-hero h1{font-size:clamp(3rem,8vw,7rem)}.competition-hero a{color:#e5ff00}.competition-tabs{display:flex;overflow-x:auto;background:white;border-bottom:1px solid #0b1120;padding:0 5vw;gap:0}.competition-tabs button{white-space:nowrap;background:white;border:0;border-bottom:4px solid transparent}.competition-tabs button[aria-pressed=true]{border-bottom-color:#0b1120;background:#e5ff00}.match-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.competition-view .match-card{background:white;border:1px solid #0b1120;padding:1.2rem;margin:0}.match-card strong{font-family:'IBM Plex Mono',monospace;font-size:1.2rem}.competition-view h3{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800}.next-game{background:#e5ff00;border:1px solid #0b1120;padding:1.5rem;margin-bottom:1rem}.competition-view table{width:100%;border-collapse:collapse;background:white}.competition-view th,.competition-view td{text-align:left;padding:.8rem;border-bottom:1px solid #c8c8c8}.competition-view th{background:#0b1120;color:white}.competition-view .own-team{background:#e5ff00}.table-scroll,.bracket{overflow-x:auto}.bracket{display:flex;gap:2rem;align-items:stretch}.bracket-round{min-width:260px;flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:1rem}.bracket-round .match-card p{display:flex;justify-content:space-between}.competition-view select{background:white;border:1px solid #0b1120;padding:.65rem}.competition-view .settings{margin-top:1.5rem}.competition-view td button{margin:.2rem;padding:.4rem .6rem}@media(max-width:600px){.competition-view section{padding:1.5rem 1rem}.competition-tabs{padding:0}.competition-view th,.competition-view td{padding:.5rem}.competition-view table{font-size:.85rem}}
+
+.scorecard .score-meta{display:flex;justify-content:space-between;gap:.5rem;font:500 .75rem 'IBM Plex Mono',monospace;border-bottom:1px solid #ccc;padding-bottom:.7rem;margin-bottom:.6rem}.scorecard .score-meta span:last-child{background:#e5ff00;padding:.15rem .4rem}.scorecard .score-line{display:flex;align-items:center;justify-content:space-between;gap:1rem;font:700 1rem Inter,sans-serif;padding:.4rem 0}.scorecard .score-line b{background:#0b1120;color:white;min-width:2.5rem;text-align:center;font:500 1.5rem 'IBM Plex Mono',monospace;padding:.2rem}.scorecard small{display:block;margin-top:.7rem}.final-config{background:white;border:1px solid #0b1120;padding:1rem;margin:1rem 0}.final-config input{max-width:6rem}.competition article>small{display:block;margin-bottom:.5rem}.competition button:disabled{opacity:.5;cursor:not-allowed}

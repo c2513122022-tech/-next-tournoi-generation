@@ -1,0 +1,3 @@
+@extends('layouts.app') @section('content')
+<div class="card"><h1>Connexion organisateur</h1><form method="post" action="/connexion">@csrf<label>Email <input type="email" name="email" required></label><label>Mot de passe <input type="password" name="password" required></label><button>Connexion</button></form></div>
+<div class="card"><h2>Créer un compte</h2><form method="post" action="/inscription">@csrf<label>Nom <input name="name" required></label><label>Email <input type="email" name="email" required></label><label>Mot de passe <input type="password" name="password" required></label><label>Confirmation <input type="password" name="password_confirmation" required></label><button>Inscription</button></form></div>@endsection
