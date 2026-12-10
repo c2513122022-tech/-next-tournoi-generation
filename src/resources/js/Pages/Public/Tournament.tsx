@@ -44,7 +44,11 @@ export default function Tournament({
     useEffect(()=>{const timer=window.setInterval(()=>{if(!document.hidden)router.reload({only:["games","rankings","players","scorers","votes","teams","groups"]});},5000);return ()=>clearInterval(timer);},[]);
     const base = "/public/" + tournament.slug;
     useEffect(() => {
-        const client = new Pusher(import.meta.env.VITE_REVERB_APP_KEY, {
+        const appKey = import.meta.env.VITE_REVERB_APP_KEY;
+
+        if (!appKey) return;
+
+        const client = new Pusher(appKey, {
             cluster: "mt1",
             wsHost: location.hostname,
             wsPort: Number(import.meta.env.VITE_REVERB_PORT),
