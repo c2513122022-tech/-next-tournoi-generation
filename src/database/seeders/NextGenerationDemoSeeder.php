@@ -8,7 +8,11 @@ use Illuminate\Support\Facades\DB;
 use DateTimeImmutable;
 class NextGenerationDemoSeeder extends Seeder {
  public function run(): void {
-  if (!app()->environment('local','testing')) { throw new \RuntimeException('Démo locale uniquement.'); }
+  if (app()->environment('production')) {
+   if (Tournament::where('slug','20270000-0000-4000-8000-000000000001')->exists()) {
+    return;
+   }
+  }
   DB::transaction(function () {
    $owner=User::firstOrCreate(['email'=>'tournoi-demo@example.test'],['name'=>'Organisateur Démo','password'=>'DemoTournoi2027!']);
    // Only known demonstration accounts and tournament identifiers/names.

@@ -29,4 +29,4 @@ RUN printf '<VirtualHost *:80>\nDocumentRoot /app/public\n<Directory /app/public
 
 EXPOSE 80
 
-CMD ["sh", "-c", "php artisan migrate --force && apache2-foreground"]
+CMD ["sh", "-c", "php artisan migrate --force && php artisan db:seed --class=NextGenerationDemoSeeder --force && apache2-foreground"]
